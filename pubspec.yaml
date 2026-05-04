@@ -1,0 +1,45 @@
+name: dtos_noti_app
+description: "A new Flutter project."
+publish_to: "none"
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.10.7
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+
+  # 🔥 FIREBASE CORE
+  firebase_core: ^2.27.0
+
+  # 🔔 FIREBASE CLOUD MESSAGING (FCM)
+  firebase_messaging: ^14.7.10
+
+  # 🌐 HTTP (gửi token về backend DTOS)
+  http: ^1.2.0
+
+  # 📦 SHARED PREFERENCES (lưu token trên thiết bị)
+  shared_preferences: ^2.2.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^6.0.0
+
+  flutter_launcher_icons: ^0.13.1
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
+    - assets/icons/
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: assets/images/app_icon.png

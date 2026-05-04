@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "72552802516",
+    "project_id": "dtos-noti",
+    "storage_bucket": "dtos-noti.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:72552802516:android:c9ab02506a07dad3c73341",
+        "android_client_info": {
+          "package_name": "com.example.dtos_noti_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDkP8mvcbb978SR45t3axYzc5-vXbmx8OE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:72552802516:android:d2db95773d87e699c73341",
+        "android_client_info": {
+          "package_name": "com.pad.dtosnoti"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDkP8mvcbb978SR45t3axYzc5-vXbmx8OE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
