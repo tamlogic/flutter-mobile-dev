@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'package:dtos_noti_app/commons/api_config.dart';
+import 'package:dtos_noti_app/services/http_logging_client.dart';
 import 'package:flutter/material.dart';
-import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
 enum SendTargetType { topic, group, account }
@@ -55,7 +55,7 @@ class _SendNotificationPageState extends State<SendNotificationPage> {
 
   // ================= Load groups =================
   Future<void> _loadGroups() async {
-    final res = await http.get(
+    final res = await httpClient.get(
       Uri.parse('${ApiConfig.baseUrl}/api/account-groups'),
       headers: await _authHeaders(),
     );
@@ -72,7 +72,7 @@ class _SendNotificationPageState extends State<SendNotificationPage> {
   Future<void> _searchAccounts(String keyword) async {
     if (keyword.length < 2) return;
 
-    final res = await http.get(
+    final res = await httpClient.get(
       Uri.parse('${ApiConfig.baseUrl}/api/accounts?keyword=$keyword'),
       headers: await _authHeaders(),
     );
@@ -112,7 +112,7 @@ class _SendNotificationPageState extends State<SendNotificationPage> {
         break;
     }
 
-    final res = await http.post(
+    final res = await httpClient.post(
       Uri.parse('${ApiConfig.baseUrl}/api/notification/jobs/enqueue'),
       headers: await _authHeaders(),
       body: jsonEncode(payload),

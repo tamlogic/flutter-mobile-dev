@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:dtos_noti_app/commons/api_config.dart';
+import 'package:dtos_noti_app/services/http_logging_client.dart';
 import 'package:http/http.dart' as http;
 import 'auth_storage.dart';
 
@@ -9,7 +10,7 @@ class ApiClient {
     Map<String, dynamic> body,
   ) async {
     final token = await AuthStorage.getAccessToken();
-    return http.post(
+    return httpClient.post(
       Uri.parse(ApiConfig.baseUrl + path),
       headers: {
         'Content-Type': 'application/json',

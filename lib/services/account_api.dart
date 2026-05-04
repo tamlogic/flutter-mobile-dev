@@ -1,6 +1,6 @@
 import 'dart:convert';
 import 'package:dtos_noti_app/commons/api_config.dart';
-import 'package:http/http.dart' as http;
+import 'package:dtos_noti_app/services/http_logging_client.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class AccountApi {
@@ -30,7 +30,7 @@ class AccountApi {
     required String password,
     List<String> groupCodes = const [],
   }) async {
-    final res = await http.post(
+    final res = await httpClient.post(
       Uri.parse('${ApiConfig.baseUrl}/api/accounts'),
       headers: await _authHeaders(),
       body: jsonEncode({
@@ -57,7 +57,7 @@ class AccountApi {
       '?keyword=${keyword ?? ''}&limit=$limit',
     );
 
-    final res = await http.get(uri, headers: await _authHeaders());
+    final res = await httpClient.get(uri, headers: await _authHeaders());
 
     if (res.statusCode != 200) {
       throw Exception('Search failed (${res.statusCode}): ${res.body}');

@@ -1,9 +1,9 @@
 import 'dart:convert';
 import 'package:dtos_noti_app/commons/api_config.dart';
 import 'package:dtos_noti_app/commons/app_assets.dart';
+import 'package:dtos_noti_app/services/http_logging_client.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
-import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
 class LoginPage extends StatefulWidget {
@@ -32,7 +32,7 @@ class _LoginPageState extends State<LoginPage> {
       // ✅ LẤY FCM TOKEN NGAY TẠI ĐÂY
       final fcmToken = await FirebaseMessaging.instance.getToken();
 
-      final res = await http.post(
+      final res = await httpClient.post(
         Uri.parse(url),
         headers: {
           'x-api-key': ApiConfig.apiKey,

@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'package:dtos_noti_app/commons/api_config.dart';
 import 'package:dtos_noti_app/models/account_group_dto.dart';
-import 'package:http/http.dart' as http;
+import 'package:dtos_noti_app/services/http_logging_client.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class AccountGroupApi {
@@ -30,7 +30,7 @@ class AccountGroupApi {
   /// Get list groups with members
   /// ==================================================
   Future<List<AccountGroupDto>> getGroups() async {
-    final res = await http.get(
+    final res = await httpClient.get(
       Uri.parse('${ApiConfig.baseUrl}/api/account-groups'),
       headers: await _authHeaders(),
     );
@@ -53,7 +53,7 @@ class AccountGroupApi {
     String? description,
     isActive = true,
   }) async {
-    final res = await http.post(
+    final res = await httpClient.post(
       Uri.parse('${ApiConfig.baseUrl}/api/account-groups'),
       headers: await _authHeaders(),
       body: jsonEncode({
@@ -77,7 +77,7 @@ class AccountGroupApi {
     required String accountName,
     required String groupCode,
   }) async {
-    final res = await http.post(
+    final res = await httpClient.post(
       Uri.parse('${ApiConfig.baseUrl}/api/account-groups/members'),
       headers: {...await _authHeaders(), 'Content-Type': 'application/json'},
       body: jsonEncode({'accountName': accountName, 'groupCode': groupCode}),

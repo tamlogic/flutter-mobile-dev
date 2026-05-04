@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'package:dtos_noti_app/commons/api_config.dart';
 import 'package:dtos_noti_app/models/notification_item.dart';
-import 'package:http/http.dart' as http;
+import 'package:dtos_noti_app/services/http_logging_client.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class NotificationApi {
@@ -33,7 +33,7 @@ class NotificationApi {
       '?page=$page&size=$size',
     );
 
-    final res = await http.get(uri, headers: await _headers());
+    final res = await httpClient.get(uri, headers: await _headers());
 
     if (res.statusCode != 200) {
       throw Exception('Get messages failed (${res.statusCode}): ${res.body}');
@@ -55,7 +55,7 @@ class NotificationApi {
       '?afterId=$afterId',
     );
 
-    final res = await http.get(uri, headers: await _headers());
+    final res = await httpClient.get(uri, headers: await _headers());
 
     if (res.statusCode != 200) {
       throw Exception('Get latest failed (${res.statusCode}): ${res.body}');
